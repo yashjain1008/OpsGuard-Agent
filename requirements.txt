@@ -1,0 +1,23 @@
+# Core async web API framework & ASGI server (fast on Apple Silicon)
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.32.0,<1.0.0
+
+# LangChain core abstractions + official Gemini v4 integration (uses consolidated google-genai SDK)
+langchain-core>=1.1.0,<2.0.0
+langchain-google-genai>=4.5.0,<5.0.0
+
+# LangGraph stateful agent orchestration + async SQLite checkpoint persistence
+langgraph>=1.1.0,<2.0.0
+langgraph-checkpoint-sqlite>=3.2.0,<4.0.0
+
+# Async SQLite driver used by both the operational DB and LangGraph checkpointer
+aiosqlite>=0.20.0,<1.0.0
+
+# Strict data contracts & 12-factor environment configuration
+pydantic>=2.10.0,<3.0.0
+pydantic-settings>=2.6.0,<3.0.0
+
+# Automated testing framework & HTTP client for FastAPI TestClient
+pytest>=8.3.0,<9.0.0
+pytest-asyncio>=0.24.0,<1.0.0
+httpx>=0.28.0,<1.0.0
