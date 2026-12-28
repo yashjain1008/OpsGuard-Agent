@@ -57,8 +57,8 @@ START
 
 ### 1. Clone the repository
 ```bash
-git clone <your-repo-url>
-cd opsguard-agent
+git clone https://github.com/yashjain1008/OpsGuard-Agent.git
+cd OpsGuard-Agent
 ```
 
 ### 2. Create a virtual environment & install dependencies
@@ -86,6 +86,30 @@ GEMINI_API_KEY=your_real_google_ai_studio_key
 APP_API_KEY=your_generated_random_secret
 ```
 All other settings in [`.env.example`](.env.example) have documented comments and sensible defaults.
+
+### Configuration Reference
+
+| Variable | Default (`config.py`) | Description |
+| :--- | :--- | :--- |
+| `GEMINI_API_KEY` | *(required)* | Google AI Studio API key |
+| `APP_API_KEY` | *(required)* | Secret required in the `X-API-Key` header |
+| `LANGGRAPH_STRICT_MSGPACK` | `true` (`.env.example`) | Restricts checkpoint msgpack deserialization to known-safe types |
+| `GEMINI_MODEL` | `gemini-4-hydrogen` (`gemini-3.5-flash-lite` in `.env.example`) | Gemini model ID for reasoning and tool calling |
+| `GEMINI_THINKING_LEVEL` | `low` | Reasoning effort for Gemini 3+/4 models (`minimal` \| `low` \| `medium` \| `high`) |
+| `GEMINI_TEMPERATURE` | `0.1` | Sampling temperature (`0.0`–`1.0`) |
+| `GEMINI_MAX_OUTPUT_TOKENS` | `1536` | Max generated tokens per response (`128`–`8192`) |
+| `GEMINI_TIMEOUT_SECONDS` | `35` (`65` in `.env.example`) | Per-request Gemini API timeout in seconds (`5`–`120`) |
+| `OPS_DB_PATH` | `data/ops_data.db` | Operational SQLite DB (orders, policies, idempotency, audit logs) |
+| `CHECKPOINT_DB_PATH` | `data/agent_checkpoints.db` | LangGraph SQLite checkpoint DB for thread memory and HITL state |
+| `MAX_AGENT_STEPS` | `6` | Max LLM reasoning turns per request (`1`–`20`) |
+| `MAX_HISTORY_MESSAGES` | `24` | Recent message window sent to Gemini (`4`–`100`) |
+| `TOOL_TIMEOUT_SECONDS` | `10` | Per-tool execution timeout in seconds (`1`–`60`) |
+| `THREAD_LOCK_TIMEOUT_SECONDS` | `5.0` | Wait limit for concurrent requests on the same `thread_id` (`0.5`–`60.0`) |
+| `APP_ENV` / `LOG_LEVEL` | `development` / `INFO` | Runtime environment (`development` \| `staging` \| `production`) and log level |
+| `MAX_CONCURRENT_AGENT_RUNS` | `10` | Max simultaneous agent executions (`1`–`100`) |
+| `MAX_REQUEST_BODY_BYTES` | `131072` | Max HTTP request payload size in bytes |
+| `RATE_LIMIT_REQUESTS` / `RATE_LIMIT_WINDOW_SECONDS` | `30` / `60` | Per-IP sliding-window rate limit |
+| `ALLOWED_ORIGINS` | `["http://localhost:3000","http://127.0.0.1:3000"]` | JSON array of allowed CORS origins (only needed for a separate frontend; the built-in console is served same-origin on port `8000`) |
 
 ### 4. Start the server
 ```bash
@@ -206,6 +230,7 @@ opsguard-agent/
 ├── evals/
 │   └── run_agent_evals.py   # Live Gemini trajectory evaluation harness
 ├── .env.example             # Documented environment variable template
+├── LICENSE                  # MIT License
 ├── requirements.txt         # Python dependencies
 └── Dockerfile               # Multi-stage non-root container build
 ```
@@ -219,3 +244,9 @@ Before pushing to GitHub, verify [`.gitignore`](.gitignore) excludes:
 - `.venv/` (virtual environment)
 - `data/` (local SQLite databases)
 - `__pycache__/`, `.pytest_cache/`
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
